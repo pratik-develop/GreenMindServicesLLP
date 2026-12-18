@@ -3,11 +3,14 @@ import TrackedLink from '@/components/TrackedLink'
 import SectionReveal from '@/components/SectionReveal'
 import PageCta from '@/components/PageCta'
 import { services } from '@/lib/data/services'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Services — GreenMind Services LLP',
-  description: 'Environmental Impact Surveys, Waste & Pollution Management, Environmental Monitoring, Training and ESG Consultancy — tailored for Indian businesses.',
-}
+export const metadata = buildPageMetadata({
+  title: 'Services',
+  description:
+    'Environmental Impact Surveys, Waste & Pollution Management, Environmental Monitoring, Training and ESG Consultancy — tailored for Indian businesses.',
+  path: '/services/',
+})
 
 export default function Services() {
   return (
@@ -28,8 +31,8 @@ export default function Services() {
             <SectionReveal delay={0.15}>
               <div className="relative rounded-2xl overflow-hidden h-56 sm:h-72 lg:h-80 mt-4 lg:mt-0">
                 <Image
-                  src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80"
-                  alt="Environmental scientist conducting field assessment"
+                  src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900&q=80"
+                  alt="Clean energy and environmental compliance consultancy"
                   fill
                   className="object-cover"
                   priority
@@ -48,7 +51,7 @@ export default function Services() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {services.map((service, index) => (
               <SectionReveal key={service.slug} delay={index * 0.1}>
-                <TrackedLink href={`/services/${service.slug}`} className="group block h-full" eventName="service_card_click" eventParams={{ slug: service.slug, title: service.title }}>
+                <TrackedLink href={`/services/${service.slug}/`} className="group block h-full" eventName="service_card_click" eventParams={{ slug: service.slug, title: service.title }}>
                 <div className="card-base card-hover p-6 md:p-8 h-full flex flex-col">
                   {/* Icon + number row */}
                   <div className="flex items-center gap-3 mb-5">
@@ -95,15 +98,15 @@ export default function Services() {
             </div>
           </SectionReveal>
           <SectionReveal delay={0.1}>
-            <div className="overflow-x-auto rounded-2xl border border-card shadow-sm">
+            <div className="overflow-x-auto rounded-2xl border border-card-border shadow-sm">
               <table className="w-full text-sm font-body min-w-[720px]">
                 <thead>
                   <tr className="bg-forest-deep text-cream">
-                    <th className="text-left px-5 py-4 font-semibold text-sm">Regulatory Obligation</th>
-                    <th className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">EIA & Compliance</th>
-                    <th className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">Waste & Pollution</th>
-                    <th className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">Monitoring & Studies</th>
-                    <th className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">ESG & Training</th>
+                    <th scope="col" className="text-left px-5 py-4 font-semibold text-sm">Regulatory Obligation</th>
+                    <th scope="col" className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">EIA &amp; Compliance</th>
+                    <th scope="col" className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">Waste &amp; Pollution</th>
+                    <th scope="col" className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">Monitoring &amp; Studies</th>
+                    <th scope="col" className="px-5 py-4 font-semibold text-xs text-center whitespace-nowrap">ESG &amp; Training</th>
                   </tr>
                 </thead>
                 <tbody>

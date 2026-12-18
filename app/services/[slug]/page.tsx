@@ -6,6 +6,7 @@ import Link from 'next/link'
 import TrackedLink from '@/components/TrackedLink'
 import { notFound } from 'next/navigation'
 import { serviceBySlug, serviceOrder } from '@/lib/data/services'
+import { buildPageMetadata } from '@/lib/seo'
 
 // All service data lives in lib/data/services.ts — imported above as serviceBySlug / serviceOrder.
 
@@ -13,20 +14,23 @@ export async function generateStaticParams() {
   return serviceOrder.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const service = serviceBySlug[params.slug]
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const service = serviceBySlug[slug]
   if (!service) return {}
-  return {
-    title: `${service.title} — GreenMind Services LLP`,
+  return buildPageMetadata({
+    title: service.title,
     description: service.description,
-  }
+    path: `/services/${slug}/`,
+  })
 }
 
-export default function ServicePage({ params }: { params: { slug: string } }) {
-  const service = serviceBySlug[params.slug]
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const service = serviceBySlug[slug]
   if (!service) notFound()
 
-  const currentIndex = serviceOrder.indexOf(params.slug)
+  const currentIndex = serviceOrder.indexOf(slug)
   const nextSlug = serviceOrder[(currentIndex + 1) % serviceOrder.length]
   const nextService = serviceBySlug[nextSlug]
 
@@ -49,8 +53,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         <div className="container-custom relative z-10">
           <SectionReveal>
             <Link
-              href="/services"
-              className="inline-flex items-center text-cream/80 hover:text-cream text-sm mb-8 transition-colors text-shadow-soft"
+              href="/services/"
+              className="inline-flex items-center text-cream/85 hover:text-cream text-sm mb-8 transition-colors text-shadow-soft"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -72,7 +76,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
 
       {/* ── Breadcrumb ───────────────────────────────────────────── */}
       <div className="container-custom pt-6 pb-2">
-        <Link href="/services" className="inline-flex items-center gap-1.5 text-sm text-primary/50 hover:text-secondary transition-colors font-body">
+        <Link href="/services/" className="inline-flex items-center gap-1.5 text-sm text-primary/65 hover:text-secondary transition-colors font-body">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
@@ -128,7 +132,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {service.howItWorks.map((item, i) => (
-                    <div key={i} className="flex gap-4 p-5 rounded-xl bg-primary/4 border border-card">
+                    <div key={i} className="flex gap-4 p-5 rounded-xl bg-primary/4 border border-card-border">
                       <div className="w-9 h-9 rounded-full bg-secondary/15 border border-secondary/25 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <span className="font-display font-bold text-sm text-secondary">{String(i + 1).padStart(2, '0')}</span>
                       </div>
@@ -148,7 +152,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {service.addOns.map((addon, i) => (
-                    <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/5 border border-card rounded-full text-sm text-primary/75 font-body">
+                    <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/5 border border-card-border rounded-full text-sm text-primary/80 font-body">
                       <svg className="w-3.5 h-3.5 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
                       </svg>
@@ -163,14 +167,14 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             <div className="lg:col-span-1">
               <SectionReveal delay={0.2}>
                 {/* Sticky only on lg+; on mobile it flows naturally */}
-                <div className="lg:sticky lg:top-28 bg-page border border-card rounded-2xl p-5 md:p-8 shadow-sm">
+                <div className="lg:sticky lg:top-28 bg-page border border-card-border rounded-2xl p-5 md:p-8 shadow-sm">
                   <h3 className="font-display font-semibold text-xl text-primary mb-3">
                     {service.ctaLine}
                   </h3>
                   <p className="text-primary/60 text-sm mb-6 leading-relaxed">
                     Book a free initial consultation. We&apos;ll review your requirements and outline a clear next step within 24 hours.
                   </p>
-                  <CtaButton href="/contact" size="lg" eventName="cta_click" eventParams={{ location: 'service_sidebar', label: 'Book a Consultation', service: service.title }}>
+                  <CtaButton href="/contact/" size="lg" eventName="cta_click" eventParams={{ location: 'service_sidebar', label: 'Book a Consultation', service: service.title }}>
                     Book a Consultation
                   </CtaButton>
                   <p className="text-xs text-primary/40 mt-4 text-center">
@@ -184,8 +188,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       </section>
 
       {/* ── Next service ─────────────────────────────────────────── */}
-      <section className="border-t border-card">
-        <TrackedLink href={`/services/${nextSlug}`} className="group block" eventName="next_service_click" eventParams={{ from: service.title, to: nextService.title, slug: nextSlug }}>
+      <section className="border-t border-card-border">
+        <TrackedLink href={`/services/${nextSlug}/`} className="group block" eventName="next_service_click" eventParams={{ from: service.title, to: nextService.title, slug: nextSlug }}>
           <div className="container-custom py-10 flex items-center justify-between">
             <div>
               <p className="text-xs font-body font-medium text-primary/40 uppercase tracking-widest mb-1">Next service</p>

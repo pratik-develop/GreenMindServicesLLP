@@ -11,7 +11,10 @@ export default function RouteChangeTracker() {
   useEffect(() => {
     const query = searchParams?.toString()
     const url = pathname + (query ? `?${query}` : '')
-    trackPageView(url, document.title)
+    const timer = window.setTimeout(() => {
+      trackPageView(url, document.title)
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [pathname, searchParams])
 
   return null

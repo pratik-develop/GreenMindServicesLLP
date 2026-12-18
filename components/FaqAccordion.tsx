@@ -23,10 +23,11 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
             className={`border rounded-xl overflow-hidden transition-all duration-200 ${
               openIndex === index
                 ? 'border-secondary/40 bg-card/90 shadow-md shadow-forest-mid/8'
-                : 'border-card bg-page-elevated/50 hover:border-primary/20'
+                : 'border-card-border bg-page-elevated/60 hover:border-primary/25'
             }`}
           >
             <button
+              type="button"
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
               className="w-full px-5 md:px-7 py-5 text-left flex justify-between items-start gap-4 min-h-[60px] hover:bg-secondary/3 transition-colors"
               aria-expanded={openIndex === index}
@@ -53,7 +54,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 md:px-7 pb-5 md:pb-6 border-t border-card">
+                  <div className="px-5 md:px-7 pb-5 md:pb-6 border-t border-card-border">
                     <p className="text-primary/75 text-sm md:text-base leading-relaxed font-light pt-4">
                       {faq.answer}
                     </p>

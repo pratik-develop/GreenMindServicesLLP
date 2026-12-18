@@ -4,12 +4,15 @@ import StatsGrid from '@/components/StatsGrid'
 import ClientLogoCard from '@/components/ClientLogoCard'
 import PageCta from '@/components/PageCta'
 import { getCertificates, type SanityCertificate } from '@/lib/sanity'
+import { buildPageMetadata } from '@/lib/seo'
+import { COMPANY_STATS } from '@/lib/site'
 
-export const metadata = {
-  title: 'About — GreenMind Services LLP',
+export const metadata = buildPageMetadata({
+  title: 'About',
   description:
     'GreenMind Services LLP, Guwahati — DPIIT-recognised startup, MSME-registered, and empanelled with the State Environmental Impact Assessment Authority. 35+ years of combined experience in environmental compliance.',
-}
+  path: '/about/',
+})
 
 // ─── Real credentials from certificate ───────────────────────────────────────
 const credentials = [
@@ -111,13 +114,6 @@ const values = [
   },
 ]
 
-const stats = [
-  { value: 50,  label: 'Clients Served',        suffix: '+' },
-  { value: 35,  label: 'Years Combined Exp.',    suffix: '+' },
-  { value: 10,  label: 'Full-Time Team Members', suffix: ''  },
-  { value: 4,   label: 'States Served',          suffix: '+'  },
-]
-
 const team = [
   {
     initials: 'MK',
@@ -200,8 +196,8 @@ export default async function About() {
             <SectionReveal delay={0.15}>
               <div className="relative rounded-2xl overflow-hidden h-56 sm:h-72 lg:h-80 mt-4 lg:mt-0">
                 <Image
-                  src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80"
-                  alt="Environmental consultants at work"
+                  src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80"
+                  alt="Environmental consultants reviewing compliance reports"
                   fill
                   className="object-cover"
                   priority
@@ -293,7 +289,7 @@ export default async function About() {
             ))}
           </div>
 
-          <StatsGrid stats={stats} />
+          <StatsGrid stats={COMPANY_STATS} />
         </div>
       </section>
 
@@ -330,16 +326,16 @@ export default async function About() {
           </SectionReveal>
 
           {/* Divider between accreditations and credentials */}
-          <div className="border-t border-card my-8 md:my-12" />
+          <div className="border-t border-card-border my-8 md:my-12" />
 
           {/* Registration numbers table */}
           <SectionReveal delay={0.1}>
-            <div className="overflow-hidden rounded-2xl border border-card">
+            <div className="overflow-hidden rounded-2xl border border-card-border">
               <table className="w-full text-sm font-body">
                 <thead>
-                  <tr className="bg-primary/5 border-b border-card">
-                    <th className="text-left px-5 py-3 text-primary/60 font-semibold text-xs uppercase tracking-wider">Registration</th>
-                    <th className="text-left px-5 py-3 text-primary/60 font-semibold text-xs uppercase tracking-wider">Number / Reference</th>
+                  <tr className="bg-primary/5 border-b border-card-border">
+                    <th scope="col" className="text-left px-5 py-3 text-primary/70 font-semibold text-xs uppercase tracking-wider">Registration</th>
+                    <th scope="col" className="text-left px-5 py-3 text-primary/70 font-semibold text-xs uppercase tracking-wider">Number / Reference</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -361,7 +357,7 @@ export default async function About() {
                 <p className="font-body font-semibold text-sm text-primary mb-4">Certificates &amp; Accreditations</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {sanityCertificates.map((cert) => (
-                    <div key={cert._id} className="bg-card/70 border border-card rounded-xl p-4 flex flex-col gap-1">
+                    <div key={cert._id} className="bg-card/70 border border-card-border rounded-xl p-4 flex flex-col gap-1">
                       <p className="font-body font-semibold text-sm text-primary">{cert.certName}</p>
                       <p className="text-xs text-primary/55">{cert.authority}</p>
                       {cert.certificateNumber && (

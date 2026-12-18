@@ -4,13 +4,13 @@ import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { trackEvent } from "@/lib/analytics"
+import { SITE_INFO } from "@/lib/site"
 
 export default function MobileCtaBar() {
   const pathname = usePathname()
   const [scrolledEnough, setScrolledEnough] = useState(false)
-  const [footerVisible,  setFooterVisible]  = useState(false)
+  const [footerVisible, setFooterVisible] = useState(false)
 
-  // Show after scrolling past 400px
   useEffect(() => {
     const handleScroll = () => setScrolledEnough(window.scrollY > 400)
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -18,7 +18,6 @@ export default function MobileCtaBar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Hide as soon as the footer enters the viewport
   useEffect(() => {
     const footer = document.querySelector("footer")
     if (!footer) return
@@ -33,24 +32,27 @@ export default function MobileCtaBar() {
 
   const visible = scrolledEnough && !footerVisible
 
-  if (pathname === "/contact") return null
+  if (pathname.startsWith("/contact")) return null
   if (!visible) return null
 
   return (
     <div
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden
-        bg-forest-deep border-t border-cream/10
+        bg-forest-deep border-t border-cream/15
         flex items-center justify-between px-4 py-3 pb-[env(safe-area-inset-bottom,0.75rem)]"
     >
-      {/* Quick contact icons */}
       <div className="flex items-center gap-1">
         <a
-          href="tel:+919181018810"
+          href={SITE_INFO.phones[0].href}
           aria-label="Call us"
-          onClick={() => trackEvent('phone_click', { location: 'mobile_cta_bar', number: '+919181018810' })}
-          className="flex items-center justify-center min-h-[44px] min-w-[44px] text-cream/70 hover:text-cream transition-colors"
+          onClick={() =>
+            trackEvent("phone_click", {
+              location: "mobile_cta_bar",
+              number: SITE_INFO.phones[0].display,
+            })
+          }
+          className="flex items-center justify-center min-h-[44px] min-w-[44px] text-cream/80 hover:text-cream transition-colors"
         >
-          {/* Phone icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -66,12 +68,11 @@ export default function MobileCtaBar() {
           </svg>
         </a>
         <a
-          href="mailto:greenmindservicesllp@gmail.com"
+          href={`mailto:${SITE_INFO.email}`}
           aria-label="Email us"
-          onClick={() => trackEvent('email_click', { location: 'mobile_cta_bar' })}
-          className="flex items-center justify-center min-h-[44px] min-w-[44px] text-cream/70 hover:text-cream transition-colors"
+          onClick={() => trackEvent("email_click", { location: "mobile_cta_bar" })}
+          className="flex items-center justify-center min-h-[44px] min-w-[44px] text-cream/80 hover:text-cream transition-colors"
         >
-          {/* Mail icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -85,13 +86,12 @@ export default function MobileCtaBar() {
         </a>
       </div>
 
-      {/* CTA link */}
       <Link
-        href="/contact"
-        onClick={() => trackEvent('cta_click', { location: 'mobile_cta_bar', label: 'Get in Touch' })}
-        className="bg-gradient-to-br from-secondary to-forest-deep text-cream
+        href="/contact/"
+        onClick={() => trackEvent("cta_click", { location: "mobile_cta_bar", label: "Get in Touch" })}
+        className="bg-gradient-to-br from-forest-mid to-forest-deep text-cream
           font-semibold text-sm px-5 py-2.5 rounded-xl
-          border border-secondary/30 shadow-lg min-h-[44px]
+          border border-cream/20 shadow-lg min-h-[44px]
           flex items-center"
       >
         Get in Touch

@@ -171,7 +171,7 @@ export async function sendEnquiryConfirmation(
 }
 
 export async function sendEnquiryAlert(data: EnquiryEmailData): Promise<SendEmailResult> {
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@greenmindservices.com'
+  const adminEmail = process.env.ADMIN_EMAIL || 'enquiries@greenmindservices.in'
 
   return sendEmail({
     to: adminEmail,

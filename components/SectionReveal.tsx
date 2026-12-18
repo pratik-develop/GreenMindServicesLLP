@@ -9,30 +9,35 @@ interface SectionRevealProps {
   delay?: number
 }
 
-export default function SectionReveal({ children, className = "", delay = 0 }: SectionRevealProps) {
+export default function SectionReveal({ children, className = '', delay = 0 }: SectionRevealProps) {
   const prefersReducedMotion = useReducedMotion()
   const controls = useAnimation()
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // If the user prefers reduced motion, snap to visible immediately — no observer needed.
     if (prefersReducedMotion) {
       controls.set('visible')
       return
     }
 
-    // Copy ref.current to a local variable so the cleanup closure captures
-    // the stable reference, not the mutable ref object (fixes React hooks/exhaustive-deps warning).
     const node = ref.current
     if (!node) return
+
+    // Reveal immediately if already near or above the viewport
+    const rect = node.getBoundingClientRect()
+    if (rect.top < window.innerHeight + 120) {
+      controls.start('visible')
+      return
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           controls.start('visible')
+          observer.unobserve(node)
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.01, rootMargin: '120px 0px' }
     )
 
     observer.observe(node)
@@ -43,15 +48,14 @@ export default function SectionReveal({ children, className = "", delay = 0 }: S
   }, [controls, prefersReducedMotion])
 
   const variants = {
-    hidden: { opacity: 0, y: 40, scale: 0.95 },
+    hidden: { opacity: 0, y: 16 },
     visible: {
       opacity: 1,
       y: 0,
-      scale: 1,
       transition: {
-        duration: 0.8,
+        duration: 0.45,
         ease: [0.22, 1, 0.36, 1],
-        delay,
+        delay: Math.min(delay, 0.2),
       },
     },
   }

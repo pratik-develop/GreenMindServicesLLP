@@ -4,6 +4,15 @@ import ForestBackground from '@/components/ForestBackground'
 import StatsGrid from '@/components/StatsGrid'
 import TestimonialsCarousel from '@/components/TestimonialsCarousel'
 import { Building2, Award, Users, TrendingUp } from 'lucide-react'
+import { buildPageMetadata } from '@/lib/seo'
+import { CLIENT_TESTIMONIALS, COMPANY_STATS } from '@/lib/site'
+
+export const metadata = buildPageMetadata({
+  title: 'Clients',
+  description:
+    'Organisations across manufacturing, healthcare, infrastructure, real estate, and agribusiness that partner with GreenMind Services LLP.',
+  path: '/clients/',
+})
 
 const clientCategories = [
   {
@@ -22,7 +31,7 @@ const clientCategories = [
     title: 'Healthcare & Institutional',
     description: 'Hospitals, clinics, and educational institutions requiring biomedical waste authorisation and environmental compliance.',
     clients: [
-      'Pridhiram Hospital, Assam',
+      'Pridhiram Memorial Hospital & Research Centre, Assam',
       'Multi-specialty hospitals (BMW authorisation)',
       'Medical colleges (environmental compliance)',
       'Diagnostic centres (CPCB authorisation)',
@@ -44,36 +53,12 @@ const clientCategories = [
     title: 'Government & Agribusiness',
     description: 'Government bodies and agribusiness firms seeking environmental compliance, monitoring programmes, and ESG advisory.',
     clients: [
-      'Krishnav Agro, Assam',
+      'Krishnav Agro Ventures LLP, Assam',
       'Government infrastructure projects',
       'Agricultural processing cooperatives',
       'Public sector environmental programmes',
     ]
   }
-]
-
-const testimonials = [
-  {
-    quote: 'GreenMind transformed our approach to environmental compliance. Their expertise in EIA helped us navigate complex regulatory requirements with complete confidence — we secured EC clearance 3 months ahead of schedule.',
-    author: 'A.K.',
-    role: 'Managing Director',
-    company: 'Infrastructure Developer',
-    sector: 'Infrastructure · Assam',
-  },
-  {
-    quote: 'The BRSR disclosure framework they built for us impressed our institutional investors and significantly simplified our annual ESG reporting cycle. Highly recommended for listed companies.',
-    author: 'R.S.',
-    role: 'Chief Financial Officer',
-    company: 'Listed Manufacturing Company',
-    sector: 'Manufacturing · NSE Listed',
-  },
-  {
-    quote: 'Professional, thorough, and deeply knowledgeable. GreenMind navigated us through a complex CRZ clearance that had stalled for 18 months with another consultant. They are now our permanent environmental partner.',
-    author: 'P.M.',
-    role: 'Operations Head',
-    company: 'Real Estate Developer',
-    sector: 'Real Estate · Northeast India',
-  },
 ]
 
 export default function Clients() {
@@ -101,14 +86,7 @@ export default function Clients() {
       {/* Stats Section */}
       <section className="section-padding bg-page">
         <div className="container-custom">
-          <StatsGrid
-            stats={[
-              { value: 50, label: 'Clients Served',           suffix: '+' },
-              { value: 35, label: 'Years Combined Experience', suffix: '+' },
-              { value: 10, label: 'Full-Time Team Members' },
-              { value: 4,  label: 'States Served',            suffix: '+' },
-            ]}
-          />
+          <StatsGrid stats={COMPANY_STATS} />
         </div>
       </section>
 
@@ -173,7 +151,7 @@ export default function Clients() {
             </div>
           </SectionReveal>
 
-          <TestimonialsCarousel testimonials={testimonials} />
+          <TestimonialsCarousel testimonials={CLIENT_TESTIMONIALS} />
         </div>
       </section>
 

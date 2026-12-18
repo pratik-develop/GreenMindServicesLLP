@@ -17,13 +17,13 @@ export default function PageCta({
   title,
   description,
   buttonText,
-  buttonHref = '/contact',
+  buttonHref = '/contact/',
   label,
   eventName = 'cta_click',
   eventParams,
 }: PageCtaProps) {
   return (
-    <section className="relative z-[1] border-t border-card py-10 md:py-12" >
+    <section className="relative z-[1] border-t border-card-border py-10 md:py-12" >
       <div className="container-custom relative z-10">
         <SectionReveal>
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-12">
@@ -36,7 +36,7 @@ export default function PageCta({
               <h2 className="heading-section text-primary mb-2">
                 {title}
               </h2>
-              <p className="text-primary/60 text-sm md:text-base leading-relaxed">
+              <p className="text-primary/70 text-sm md:text-base leading-relaxed">
                 {description}
               </p>
             </div>

@@ -255,7 +255,7 @@ export async function GET(request: NextRequest) {
                   fontFamily: 'system-ui, sans-serif',
                 }}
               >
-                greenmind.services
+                greenmindservices.in
               </span>
             </div>
           </div>

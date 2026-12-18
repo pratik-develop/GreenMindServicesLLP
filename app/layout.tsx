@@ -15,6 +15,7 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 import ScrollToTop from '@/components/ScrollToTop'
 import ThemeProvider from '@/components/ThemeProvider'
 import ThemeToggle from '@/components/ThemeToggle'
+import { SITE_INFO, SITE_URL } from '@/lib/site'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -30,71 +31,75 @@ const jost = Jost({
   weight: ['300', '400', '500', '600', '700'],
 })
 
-// Site URL for OG images
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenmindservices.in'
-
 export const viewport: Viewport = {
-  themeColor: '#152E1C',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F7F3EC' },
+    { media: '(prefers-color-scheme: dark)', color: '#152E1C' },
+  ],
   colorScheme: 'light dark',
 }
 
 export const metadata: Metadata = {
   title: {
-    default: 'GreenMind Services LLP — Environmental & Compliance Consultants',
-    template: '%s — GreenMind Services LLP',
+    default: `${SITE_INFO.name} — Environmental & Compliance Consultants`,
+    template: `%s — ${SITE_INFO.name}`,
   },
-  description: 'Preserve · Protect · Prosper — Environmental Impact Assessments, ESG Disclosure, and Environmental Compliance services for sustainable business growth across Northeast India.',
-  keywords: ['environmental consulting', 'ESG', 'compliance', 'sustainability', 'GreenMind', 'EIA', 'BRSR', 'Guwahati', 'Assam'],
-  authors: [{ name: 'GreenMind Services LLP' }],
-  creator: 'GreenMind Services LLP',
-  publisher: 'GreenMind Services LLP',
-  metadataBase: new URL(siteUrl),
+  description:
+    'Preserve · Protect · Prosper — Environmental Impact Assessments, ESG Disclosure, and Environmental Compliance services for sustainable business growth across Northeast India.',
+  keywords: [
+    'environmental consulting',
+    'ESG',
+    'compliance',
+    'sustainability',
+    'GreenMind',
+    'EIA',
+    'BRSR',
+    'Guwahati',
+    'Assam',
+  ],
+  authors: [{ name: SITE_INFO.name }],
+  creator: SITE_INFO.name,
+  publisher: SITE_INFO.name,
+  metadataBase: new URL(SITE_URL),
 
-  // Icons
   icons: {
     icon: [
       { url: '/favicon.png?v=2', type: 'image/png', sizes: '256x256' },
       { url: '/favicon.ico', type: 'image/x-icon', sizes: 'any' },
     ],
     shortcut: '/favicon.ico',
-    apple: [
-      { url: '/logo-sm.png', type: 'image/png', sizes: '180x180' },
-    ],
+    apple: [{ url: '/logo-sm.png', type: 'image/png', sizes: '180x180' }],
   },
 
-  // Open Graph
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: siteUrl,
-    siteName: 'GreenMind Services LLP',
-    title: 'GreenMind Services LLP — Environmental & Compliance Consultants',
-    description: 'Preserve · Protect · Prosper — Environmental Impact Assessments, ESG Disclosure, and Environmental Compliance services.',
+    siteName: SITE_INFO.name,
+    title: `${SITE_INFO.name} — Environmental & Compliance Consultants`,
+    description:
+      'Preserve · Protect · Prosper — Environmental Impact Assessments, ESG Disclosure, and Environmental Compliance services.',
     images: [
       {
         url: '/api/og?title=GreenMind+Services+LLP&description=Environmental+%26+Compliance+Consultants',
         width: 1200,
         height: 630,
-        alt: 'GreenMind Services LLP - Preserve · Protect · Prosper',
+        alt: `${SITE_INFO.name} - ${SITE_INFO.tagline}`,
       },
     ],
   },
 
-  // Twitter
   twitter: {
     card: 'summary_large_image',
-    title: 'GreenMind Services LLP',
-    description: 'Preserve · Protect · Prosper — Environmental & Compliance Consultants',
+    title: SITE_INFO.name,
+    description: `${SITE_INFO.tagline} — Environmental & Compliance Consultants`,
     images: ['/api/og?title=GreenMind+Services+LLP&description=Environmental+%26+Compliance+Consultants'],
     creator: '@greenmindllp',
   },
 
-  // Verification
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
 
-  // Robots
   robots: {
     index: true,
     follow: true,
@@ -107,16 +112,6 @@ export const metadata: Metadata = {
     },
   },
 
-  // Alternative languages
-  alternates: {
-    canonical: siteUrl,
-    languages: {
-      'en-IN': siteUrl,
-      'en': siteUrl,
-    },
-  },
-
-  // Other
   category: 'business',
   classification: 'Environmental Consulting',
   referrer: 'origin-when-cross-origin',
@@ -128,7 +123,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${cormorant.variable} ${jost.variable}`}>
         <ThemeProvider>
           <SkipLink />
@@ -138,7 +133,7 @@ export default function RootLayout({
           </Suspense>
           <LenisProvider />
           <Navbar />
-          <main id="main-content" className="min-h-screen scroll-mt-16 md:scroll-mt-20">
+          <main id="main-content" tabIndex={-1} className="min-h-screen scroll-mt-16 md:scroll-mt-20 focus:outline-none">
             {children}
           </main>
           <Footer />

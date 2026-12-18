@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import CtaButton from '@/components/CtaButton'
 
 const questions = [
@@ -59,7 +59,11 @@ const questions = [
   },
 ]
 
-function getRiskLevel(answers: Record<string, string>): { level: 'low' | 'medium' | 'high'; summary: string; services: string[] } {
+function getRiskLevel(answers: Record<string, string>): {
+  level: 'low' | 'medium' | 'high'
+  summary: string
+  services: string[]
+} {
   let score = 0
   if (answers.consent === 'yes_expired' || answers.consent === 'unsure') score += 2
   if (answers.consent === 'no') score += 3
@@ -74,19 +78,26 @@ function getRiskLevel(answers: Record<string, string>): { level: 'low' | 'medium
   if (answers.industry === 'healthcare') services.push('Biomedical Waste Management Advisory')
   if (services.length === 0) services.push('Environmental Compliance Audit', 'Ongoing Monitoring Programme')
 
-  if (score >= 5) return {
-    level: 'high',
-    summary: 'Your responses indicate significant compliance gaps that may expose your organisation to regulatory risk, NGT action, or operational disruption. We recommend a compliance audit as a priority.',
-    services,
+  if (score >= 5) {
+    return {
+      level: 'high',
+      summary:
+        'Your responses indicate significant compliance gaps that may expose your organisation to regulatory risk, NGT action, or operational disruption. We recommend a compliance audit as a priority.',
+      services,
+    }
   }
-  if (score >= 2) return {
-    level: 'medium',
-    summary: 'Your organisation has some compliance gaps worth addressing proactively. Early action is significantly cheaper than reactive remediation.',
-    services,
+  if (score >= 2) {
+    return {
+      level: 'medium',
+      summary:
+        'Your organisation has some compliance gaps worth addressing proactively. Early action is significantly cheaper than reactive remediation.',
+      services,
+    }
   }
   return {
     level: 'low',
-    summary: 'Your compliance position appears reasonably strong. A periodic audit will confirm this and identify any emerging obligations.',
+    summary:
+      'Your compliance position appears reasonably strong. A periodic audit will confirm this and identify any emerging obligations.',
     services,
   }
 }
@@ -108,14 +119,33 @@ export default function ComplianceQuiz() {
     }
   }
 
-  const reset = () => { setStep(0); setAnswers({}); setDone(false) }
+  const reset = () => {
+    setStep(0)
+    setAnswers({})
+    setDone(false)
+  }
 
   const result = done ? getRiskLevel(answers) : null
 
   const riskColors = {
-    low: { bg: 'bg-sage/10', border: 'border-sage/30', text: 'text-secondary', badge: 'bg-sage/20 text-secondary' },
-    medium: { bg: 'bg-gold/8', border: 'border-gold/25', text: 'text-gold-dark', badge: 'bg-gold/15 text-gold-dark' },
-    high: { bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-700', badge: 'bg-red-100 text-red-700' },
+    low: {
+      bg: 'bg-sage/15 dark:bg-sage/10',
+      border: 'border-sage/35',
+      text: 'text-primary',
+      badge: 'bg-secondary/15 text-secondary dark:bg-secondary/20',
+    },
+    medium: {
+      bg: 'bg-gold/10 dark:bg-gold/15',
+      border: 'border-gold/30 dark:border-gold/40',
+      text: 'text-primary',
+      badge: 'bg-gold/20 text-gold-dark dark:text-gold-light',
+    },
+    high: {
+      bg: 'bg-red-50 dark:bg-red-950/45',
+      border: 'border-red-200 dark:border-red-800/60',
+      text: 'text-red-800 dark:text-red-200',
+      badge: 'bg-red-100 text-red-800 dark:bg-red-900/70 dark:text-red-100',
+    },
   }
 
   return (
@@ -123,83 +153,92 @@ export default function ComplianceQuiz() {
       {!done ? (
         <div>
           {/* Progress bar */}
-          <div className="flex items-center gap-2 mb-6">
+          <div className="flex items-center gap-2 mb-6" aria-hidden="true">
             {questions.map((_, i) => (
               <div
                 key={i}
-                className={`h-1 flex-1 rounded-full transition-all duration-300 ${i <= step ? 'bg-secondary' : 'bg-primary/10'}`}
+                className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                  i <= step ? 'bg-secondary' : 'bg-primary/15'
+                }`}
               />
             ))}
           </div>
-          <p className="text-xs font-body font-semibold text-primary/40 uppercase tracking-wider mb-3">
+          <p className="text-xs font-body font-semibold text-primary/65 uppercase tracking-wider mb-3">
             Question {step + 1} of {questions.length}
           </p>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={step}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.22 }}
-            >
-              <h3 className="font-display font-semibold text-xl md:text-2xl text-primary mb-5 leading-snug">
-                {q.question}
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {q.options.map((opt) => (
-                  <button
-                    key={opt.value}
-                    onClick={() => handleAnswer(opt.value)}
-                    className="text-left px-4 py-3.5 rounded-xl border border-card bg-card/70 hover:border-secondary hover:bg-secondary/5 text-primary text-sm font-body transition-all min-h-[52px] active:scale-[0.98]"
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            <h3 className="font-display font-semibold text-xl md:text-2xl text-primary mb-5 leading-snug">
+              {q.question}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {q.options.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => handleAnswer(opt.value)}
+                  className="text-left px-4 py-3.5 rounded-xl border border-card-border bg-card/85 hover:border-secondary hover:bg-secondary/10 text-primary text-sm font-body transition-all min-h-[52px] active:scale-[0.98]"
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </motion.div>
           {step > 0 && (
             <button
+              type="button"
               onClick={() => setStep(step - 1)}
-              className="mt-4 text-xs text-primary/40 hover:text-primary transition-colors"
+              className="mt-4 inline-flex items-center min-h-[36px] text-xs font-medium text-primary/70 hover:text-primary transition-colors"
             >
               ← Back
             </button>
           )}
         </div>
       ) : result ? (
-        <AnimatePresence>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-            <div className={`p-6 rounded-2xl border ${riskColors[result.level].bg} ${riskColors[result.level].border} mb-5`}>
-              <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <h3 className="font-display font-semibold text-primary text-lg">Your Compliance Assessment</h3>
-                <span className={`text-xs font-body font-semibold px-3 py-1 rounded-full ${riskColors[result.level].badge}`}>
-                  {result.level === 'low' ? 'Low Risk' : result.level === 'medium' ? 'Medium Risk' : 'High Risk — Act Now'}
-                </span>
-              </div>
-              <p className={`text-sm leading-relaxed ${riskColors[result.level].text}`}>{result.summary}</p>
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+          <div
+            className={`p-6 rounded-2xl border ${riskColors[result.level].bg} ${riskColors[result.level].border} mb-5`}
+          >
+            <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+              <h3 className="font-display font-semibold text-primary text-lg">Your Compliance Assessment</h3>
+              <span
+                className={`text-xs font-body font-semibold px-3 py-1 rounded-full ${riskColors[result.level].badge}`}
+              >
+                {result.level === 'low' ? 'Low Risk' : result.level === 'medium' ? 'Medium Risk' : 'High Risk — Act Now'}
+              </span>
             </div>
-            <div className="mb-5">
-              <p className="font-body font-semibold text-xs uppercase tracking-wider text-primary/40 mb-3">Recommended Services</p>
-              <ul className="space-y-2">
-                {result.services.map((s) => (
-                  <li key={s} className="flex items-center gap-2.5 text-sm text-primary/70">
-                    <span className="w-5 h-5 rounded-full bg-secondary/10 border border-secondary/20 flex items-center justify-center flex-shrink-0">
-                      <svg className="w-2.5 h-2.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                      </svg>
-                    </span>
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex gap-3 flex-wrap">
-              <CtaButton href="/contact" size="sm">Get a Consultation</CtaButton>
-              <CtaButton onClick={reset} variant="secondary" size="sm">Retake Quiz</CtaButton>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+            <p className={`text-sm leading-relaxed ${riskColors[result.level].text}`}>{result.summary}</p>
+          </div>
+          <div className="mb-5">
+            <p className="font-body font-semibold text-xs uppercase tracking-wider text-primary/65 mb-3">
+              Recommended Services
+            </p>
+            <ul className="space-y-2">
+              {result.services.map((s) => (
+                <li key={s} className="flex items-center gap-2.5 text-sm text-primary/85">
+                  <span className="w-5 h-5 rounded-full bg-secondary/15 border border-secondary/25 flex items-center justify-center flex-shrink-0">
+                    <svg className="w-2.5 h-2.5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex gap-3 flex-wrap">
+            <CtaButton href="/contact/" size="sm">
+              Get a Consultation
+            </CtaButton>
+            <CtaButton onClick={reset} variant="secondary" size="sm">
+              Retake Quiz
+            </CtaButton>
+          </div>
+        </motion.div>
       ) : null}
     </div>
   )

@@ -4,11 +4,14 @@ import PageCta from '@/components/PageCta'
 import ForestBackground from '@/components/ForestBackground'
 import { MapPin, Calendar, CheckCircle } from 'lucide-react'
 import { getProjects, urlFor, type SanityProject } from '@/lib/sanity'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Projects — GreenMind Services LLP',
-  description: 'A portfolio of environmental impact assessments, ESG consultancy, and compliance work delivered across Northeast India and beyond.',
-}
+export const metadata = buildPageMetadata({
+  title: 'Projects',
+  description:
+    'A portfolio of environmental impact assessments, ESG consultancy, and compliance work delivered across Northeast India and beyond.',
+  path: '/projects/',
+})
 
 // ─── Fallback data (shown when Sanity project ID is not yet configured) ────────
 const FALLBACK_PROJECTS = [
@@ -153,7 +156,7 @@ function ProjectCard({ project, featured = false }: { project: SanityProject; fe
             </div>
           </>
         ) : (
-          <div className="h-48 bg-gradient-to-br from-secondary/10 to-primary/5 flex items-center justify-center border-b border-card">
+          <div className="h-48 bg-gradient-to-br from-secondary/10 to-primary/5 flex items-center justify-center border-b border-card-border">
             <svg className="w-16 h-16 text-secondary/25" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -304,7 +307,7 @@ export default async function Projects() {
                 {sectors.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-6">
                     {sectors.map(s => (
-                      <span key={s} className="px-3 py-1 bg-page-elevated border border-card text-primary/65 rounded-full text-xs font-body">
+                      <span key={s} className="px-3 py-1 bg-page-elevated border border-card-border text-primary/70 rounded-full text-xs font-body">
                         {s}
                       </span>
                     ))}

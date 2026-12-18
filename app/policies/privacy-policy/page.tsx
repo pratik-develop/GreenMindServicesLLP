@@ -1,8 +1,18 @@
+import Link from 'next/link'
 import SectionReveal from '@/components/SectionReveal'
+import { buildPageMetadata } from '@/lib/seo'
+import { SITE_INFO } from '@/lib/site'
+
+export const metadata = buildPageMetadata({
+  title: 'Privacy Policy',
+  description:
+    'Privacy Policy for GreenMind Services LLP — how we collect, use, store, and safeguard personal and business information.',
+  path: '/policies/privacy-policy/',
+})
 
 export default function PrivacyPolicy() {
   return (
-    <main>
+    <>
       <section className="section-padding pt-32">
         <div className="container-custom">
           <SectionReveal>
@@ -10,7 +20,7 @@ export default function PrivacyPolicy() {
               Privacy Policy
             </h1>
             <p className="text-primary/70">
-              Last updated: January 2024
+              Last updated: December 2026
             </p>
           </SectionReveal>
         </div>
@@ -25,7 +35,7 @@ export default function PrivacyPolicy() {
                   Introduction
                 </h2>
                 <p className="mb-6">
-                  GreenMind Services LLP ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
+                  {SITE_INFO.name} (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
                 </p>
 
                 <h2 className="font-display font-semibold text-2xl text-primary mb-4 mt-8">
@@ -34,7 +44,7 @@ export default function PrivacyPolicy() {
                 <p className="mb-4">We collect several types of information:</p>
                 <ul className="list-disc pl-6 mb-6 space-y-2">
                   <li>Personal identification information (name, email address, phone number)</li>
-                  <li>Business information (organization name, industry)</li>
+                  <li>Business information (organisation name, industry)</li>
                   <li>Technical information (IP address, browser type, device information)</li>
                   <li>Information you provide through contact forms and enquiries</li>
                 </ul>
@@ -67,7 +77,7 @@ export default function PrivacyPolicy() {
                   Data Security
                 </h2>
                 <p className="mb-6">
-                  We implement appropriate technical and organizational measures to protect your information against unauthorized access, alteration, disclosure, or destruction.
+                  We implement appropriate technical and organisational measures to protect your information against unauthorised access, alteration, disclosure, or destruction.
                 </p>
 
                 <h2 className="font-display font-semibold text-2xl text-primary mb-4 mt-8">
@@ -86,7 +96,15 @@ export default function PrivacyPolicy() {
                   Contact Us
                 </h2>
                 <p className="mb-6">
-                  If you have questions about this Privacy Policy or our data practices, please contact us through our website contact form.
+                  If you have questions about this Privacy Policy or our data practices, please{' '}
+                  <Link href="/contact/" className="text-secondary underline hover:text-primary">
+                    contact us through our website form
+                  </Link>{' '}
+                  or email{' '}
+                  <a href={`mailto:${SITE_INFO.email}`} className="text-secondary underline hover:text-primary">
+                    {SITE_INFO.email}
+                  </a>
+                  .
                 </p>
 
                 <h2 className="font-display font-semibold text-2xl text-primary mb-4 mt-8">
@@ -100,6 +118,6 @@ export default function PrivacyPolicy() {
           </div>
         </div>
       </section>
-    </main>
+    </>
   )
 }
