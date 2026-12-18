@@ -5,39 +5,40 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    /* Semantic light mode palette */
-    --bg-page: 41 31% 95%;          /* cream page background */
-    --bg-page-soft: 39 23% 92%;      /* slightly darker cream */
-    --bg-page-elevated: 0 0% 100%;  /* white cards/inputs */
-    --text-primary: 140 30% 13%;    /* forest-deep text */
-    --text-muted: 140 20% 35%;      /* muted forest text (>=4.5:1) */
-    --text-light: 140 15% 45%;      /* light forest text / placeholders */
-    --secondary: 140 52% 27%;       /* forest-mid accent */
-    --secondary-light: 140 40% 45%;
-    --secondary-dark: 140 60% 18%;
-    --accent: 42 63% 44%;           /* gold accent */
-    --accent-light: 44 54% 58%;
-    --accent-dark: 40 67% 31%;
+    /* Editorial light palette: warm alabaster & deep pine */
+    --bg-page: 42 29% 95%;          /* #F7F5F0 warm alabaster */
+    --bg-page-soft: 40 22% 91%;     /* subtle surface shift */
+    --bg-page-elevated: 0 0% 100%;  /* crisp white cards & inputs */
+    --text-primary: 145 41% 10%;    /* #0F2417 deep pine */
+    --text-muted: 145 20% 32%;      /* >= 4.5:1 muted pine */
+    --text-light: 145 14% 44%;      /* subtle labels/placeholders */
+    --secondary: 144 56% 23%;       /* #1A5C34 emerald pine */
+    --secondary-light: 144 42% 38%;
+    --secondary-dark: 144 64% 16%;
+    --accent: 40 63% 44%;           /* #B8872A burnished gold */
+    --accent-light: 42 62% 57%;
+    --accent-dark: 39 69% 31%;
     --card-bg: 0 0% 100%;
-    --card-border: 140 30% 13% / 0.14;
+    --card-border: 145 30% 12% / 0.12;
   }
 
   html.dark {
     color-scheme: dark;
-    --bg-page: 140 30% 13%;          /* deep forest */
-    --bg-page-soft: 140 28% 16%;     /* slightly lighter forest */
-    --bg-page-elevated: 140 24% 19%; /* elevated card/input */
-    --text-primary: 41 31% 95%;      /* cream text */
-    --text-muted: 140 25% 75%;       /* muted sage text */
-    --text-light: 140 22% 65%;       /* light sage text / placeholders */
-    --secondary: 140 42% 58%;        /* lighter green for dark mode (>=4.5:1) */
-    --secondary-light: 140 45% 68%;
-    --secondary-dark: 140 32% 45%;
-    --accent: 44 58% 60%;            /* lighter gold */
-    --accent-light: 44 68% 74%;
-    --accent-dark: 42 63% 44%;
-    --card-bg: 140 24% 19%;
-    --card-border: 41 31% 95% / 0.16;
+    /* Obsidian-forest dark palette */
+    --bg-page: 146 39% 7%;          /* #0B1610 obsidian forest */
+    --bg-page-soft: 146 33% 10%;    /* #112218 */
+    --bg-page-elevated: 146 30% 12%; /* #15281D elevated cards */
+    --text-primary: 42 29% 94%;     /* #F5F2EB warm ivory */
+    --text-muted: 145 18% 74%;      /* high-contrast sage */
+    --text-light: 145 16% 62%;
+    --secondary: 148 48% 55%;       /* #54C488 crisp mint-emerald */
+    --secondary-light: 148 52% 66%;
+    --secondary-dark: 148 40% 42%;
+    --accent: 42 62% 57%;           /* #D4A84D warm gold */
+    --accent-light: 44 70% 72%;
+    --accent-dark: 40 63% 44%;
+    --card-bg: 146 30% 12%;
+    --card-border: 42 29% 94% / 0.14;
   }
 
   html {
@@ -47,11 +48,13 @@
   body {
     @apply text-primary font-body antialiased;
     background-color: hsl(var(--bg-page));
-    background-image: linear-gradient(160deg, hsl(var(--bg-page)) 0%, hsl(var(--bg-page-soft)) 45%, hsl(var(--bg-page-elevated)) 100%);
-    background-attachment: fixed;
+    background-image:
+      radial-gradient(circle at 12% 0%, hsl(var(--secondary) / 0.06) 0%, transparent 45%),
+      radial-gradient(circle at 88% 15%, hsl(var(--accent) / 0.05) 0%, transparent 40%),
+      linear-gradient(180deg, hsl(var(--bg-page)) 0%, hsl(var(--bg-page-soft)) 100%);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -67,6 +70,17 @@
     background-color: hsl(var(--accent));
     color: #fff;
   }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(11, 22, 16, 0.68);
+    backdrop-filter: blur(6px);
+  }
 }
 
 @layer components {
@@ -74,9 +88,17 @@
     @apply max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 2xl:px-12;
   }
 
+  /* Subtle architectural grid background */
+  .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--text-primary) / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--text-primary) / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
   /* Alternating section backgrounds */
   .section-stack > section:nth-of-type(odd) {
-    @apply bg-page/55 backdrop-blur-sm;
+    @apply bg-page/60;
   }
   .section-stack > section:nth-of-type(even) {
     @apply bg-transparent;
@@ -84,35 +106,35 @@
 
   /* Spacing */
   .section-padding-tight {
-    @apply py-6 sm:py-8 md:py-10 lg:py-12;
+    @apply py-8 sm:py-10 md:py-12;
   }
   .section-padding {
-    @apply py-8 sm:py-10 md:py-14 lg:py-16;
+    @apply py-12 sm:py-14 md:py-20;
   }
   .section-padding-loose {
-    @apply py-10 sm:py-14 md:py-18 lg:py-24;
+    @apply py-14 sm:py-18 md:py-24;
   }
 
   /* Typography */
   .heading-display {
-    @apply font-display font-semibold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight;
+    @apply font-display font-semibold tracking-display text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] leading-[1.06];
   }
   .heading-section {
-    @apply font-display font-semibold text-2xl sm:text-3xl md:text-4xl leading-snug;
+    @apply font-display font-semibold tracking-display text-3xl sm:text-4xl md:text-[2.65rem] leading-[1.12];
   }
   .heading-card {
-    @apply font-display font-semibold text-lg sm:text-xl md:text-2xl leading-snug;
+    @apply font-display font-semibold text-xl sm:text-2xl leading-snug;
   }
   .label-section {
-    @apply text-xs sm:text-sm font-body font-semibold text-secondary uppercase tracking-widest;
+    @apply text-[11px] sm:text-xs font-mono font-semibold text-secondary uppercase tracking-[0.18em];
   }
 
   /* Cards */
   .card-base {
-    @apply bg-card/80 border-card-border border rounded-2xl transition-all duration-300;
+    @apply bg-card/90 border-card-border border rounded-2xl transition-all duration-300 shadow-[0_1px_2px_rgba(11,25,17,0.04)];
   }
   .card-hover {
-    @apply hover:border-secondary/50 hover:shadow-xl hover:shadow-secondary/10 hover:-translate-y-0.5;
+    @apply hover:border-secondary/45 hover:shadow-xl hover:shadow-secondary/10 hover:-translate-y-0.5;
   }
 
   /* Forms */
@@ -124,14 +146,14 @@
   }
   .form-select {
     @apply form-input cursor-pointer appearance-none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23152E1C' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230F2417' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.875rem center;
     background-size: 1.125rem 1.125rem;
     padding-right: 2.5rem;
   }
   html.dark .form-select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23F7F3EC' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23F5F2EB' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
   }
 
   .visually-hidden:where(:not(:focus-within, :active)) {
@@ -155,31 +177,22 @@
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
 }
 
-/* Loading bar */
-@keyframes loading-bar {
-  0%   { transform: translateX(-100%); width: 60%; }
-  50%  { transform: translateX(60%);  width: 60%; }
-  100% { transform: translateX(200%); width: 60%; }
-}
-
 /* Forest background animations */
 @keyframes forest-drift {
-  0%   { transform: scale(1.08) translate(0px, 0px); }
-  25%  { transform: scale(1.10) translate(-8px, -4px); }
-  50%  { transform: scale(1.12) translate(-14px, -8px); }
-  75%  { transform: scale(1.10) translate(-6px, -3px); }
-  100% { transform: scale(1.08) translate(0px, 0px); }
+  0%   { transform: scale(1.06) translate(0px, 0px); }
+  50%  { transform: scale(1.10) translate(-10px, -6px); }
+  100% { transform: scale(1.06) translate(0px, 0px); }
 }
 
 @keyframes forest-breathe {
-  0%   { transform: scale(1.05) translateY(0px); }
-  50%  { transform: scale(1.09) translateY(-6px); }
-  100% { transform: scale(1.05) translateY(0px); }
+  0%   { transform: scale(1.04) translateY(0px); }
+  50%  { transform: scale(1.08) translateY(-5px); }
+  100% { transform: scale(1.04) translateY(0px); }
 }
 
 @keyframes forest-ken {
-  0%   { transform: scale(1.06) translate(0px,  0px); }
-  100% { transform: scale(1.14) translate(-12px, -6px); }
+  0%   { transform: scale(1.04) translate(0px, 0px); }
+  100% { transform: scale(1.12) translate(-10px, -5px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -187,12 +200,10 @@
     will-change: transform;
     animation: forest-drift 28s ease-in-out infinite;
   }
-
   .forest-bg-breathe {
     will-change: transform;
     animation: forest-breathe 18s ease-in-out infinite;
   }
-
   .forest-bg-ken {
     will-change: transform;
     animation: forest-ken 22s ease-in-out infinite alternate;

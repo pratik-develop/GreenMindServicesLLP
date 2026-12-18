@@ -69,18 +69,25 @@ export default function ContactForm() {
 
   useEffect(() => {
     const refParam = searchParams?.get('ref')
-    if (refParam === 'checklist') {
-      setFormData((prev) =>
-        prev.message
-          ? prev
-          : {
-              ...prev,
-              service: 'environmental-compliance',
-              message:
-                'Please send me the Environmental Compliance Checklist (PDF) for Indian businesses.',
-            }
-      )
-    }
+    const serviceParam = searchParams?.get('service')
+    const quizParam = searchParams?.get('quiz')
+
+    if (!refParam && !serviceParam && !quizParam) return
+
+    setFormData((prev) => {
+      let nextService = prev.service || serviceParam || ''
+      let nextMessage = prev.message
+
+      if (!nextMessage && refParam === 'checklist') {
+        nextService = nextService || 'environmental-compliance'
+        nextMessage =
+          'Please send me the Environmental Compliance Checklist (PDF) for Indian businesses.'
+      } else if (!nextMessage && quizParam) {
+        nextMessage = `Compliance Diagnostic Summary: ${quizParam}.\n\nPlease help us scope the recommended actions and timeline.`
+      }
+
+      return { ...prev, service: nextService, message: nextMessage }
+    })
   }, [searchParams])
 
   const handleChange = (

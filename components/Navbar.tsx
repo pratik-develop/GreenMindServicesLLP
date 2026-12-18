@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Phone } from 'lucide-react'
 import CtaButton from './CtaButton'
 import Logo from './Logo'
 import { trackEvent } from '@/lib/analytics'
@@ -14,48 +15,48 @@ const navLinks = [
   { name: 'About', href: '/about/' },
   { name: 'Services', href: '/services/' },
   { name: 'Industries', href: '/industries/' },
+  { name: 'Projects', href: '/projects/' },
   { name: 'Resources', href: '/resources/' },
   { name: 'Contact', href: '/contact/' },
 ]
 
 export default function Navbar() {
-  const [isVisible, setIsVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
+  const [scrolled, setScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const pathname = usePathname()
   const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+
   useEffect(() => setMounted(true), [])
-  const logoColor = mounted && resolvedTheme === 'dark' ? 'light' : 'dark'
 
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY
-      setIsVisible(y < lastScrollY || y < 100)
-      setLastScrollY(y)
-    }
+    const handleScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [lastScrollY])
+  }, [])
 
   useEffect(() => {
     setIsMobileMenuOpen(false)
   }, [pathname])
 
+  const logoColor = mounted && resolvedTheme === 'dark' ? 'light' : 'dark'
   const activeHref = navLinks.find((l) =>
     l.href === '/' ? pathname === '/' : pathname.startsWith(l.href.replace(/\/$/, ''))
   )?.href
 
   return (
-    <motion.header
-      animate={{ y: isVisible ? 0 : -100 }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 bg-forest-deep/90 md:bg-page/85 md:dark:bg-forest-deep/90 backdrop-blur-lg border-b border-cream/10 md:border-card-border shadow-sm"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-forest-deep/95 md:bg-page/90 md:dark:bg-forest-deep/92 backdrop-blur-xl border-b border-cream/10 md:border-card-border shadow-sm'
+          : 'bg-forest-deep/90 md:bg-page/75 md:dark:bg-forest-deep/80 backdrop-blur-md border-b border-cream/10 md:border-card-border/60'
+      }`}
     >
       <nav aria-label="Primary">
         <div className="container-custom">
-          <div className="relative flex items-center h-16 md:h-20">
-            {/* Mobile layout: emblem left, wordmark center, hamburger right */}
+          <div className="relative flex items-center h-16 md:h-[74px]">
+            {/* Mobile layout */}
             <div className="grid grid-cols-[44px_1fr_44px] items-center w-full md:hidden">
               <Link
                 href="/"
@@ -89,7 +90,7 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Desktop layout: full lockup left, nav right */}
+            {/* Desktop layout */}
             <div className="hidden md:flex items-center justify-between w-full gap-4">
               <Link
                 href="/"
@@ -97,10 +98,10 @@ export default function Navbar() {
                 aria-label={`${SITE_INFO.name} - Home`}
                 onClick={() => trackEvent('logo_click', { location: 'navbar' })}
               >
-                <Logo variant="full" size="lg" color={logoColor} />
+                <Logo variant="full" size="md" color={logoColor} />
               </Link>
 
-              <div className="flex items-center gap-2 lg:gap-4">
+              <div className="flex items-center gap-1 lg:gap-2">
                 {navLinks.map((link) => {
                   const isActive = link.href === activeHref
                   return (
@@ -108,29 +109,30 @@ export default function Navbar() {
                       key={link.name}
                       href={link.href}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`relative text-sm font-body font-medium transition-colors py-2 px-1.5 whitespace-nowrap ${
-                        isActive ? 'text-secondary font-semibold' : 'text-primary hover:text-secondary'
+                      className={`relative text-sm font-body font-medium transition-colors py-2 px-2.5 rounded-lg whitespace-nowrap ${
+                        isActive
+                          ? 'text-secondary font-semibold bg-secondary/8'
+                          : 'text-primary/80 hover:text-primary hover:bg-primary/5'
                       }`}
                       onClick={() => trackEvent('nav_link_click', { label: link.name, location: 'desktop' })}
                     >
                       {link.name}
-                      {isActive && (
-                        <span className="absolute bottom-0.5 left-1.5 right-1.5 h-[2.5px] bg-secondary rounded-full" />
-                      )}
                     </Link>
                   )
                 })}
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={SITE_INFO.phones[0].href}
                   aria-label="Call us"
                   onClick={() =>
                     trackEvent('phone_click', { location: 'navbar', number: SITE_INFO.phones[0].display })
                   }
-                  className="hidden lg:flex items-center justify-center text-sm font-body text-primary/70 hover:text-secondary transition-colors min-h-[44px] min-w-[44px]"
+                  className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-medium text-primary/75 hover:text-secondary hover:bg-primary/5 transition-colors"
                 >
-                  <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
+                  <Phone className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
+                  <span>{SITE_INFO.phones[0].display}</span>
                 </a>
                 <CtaButton
                   href="/contact/"
@@ -155,9 +157,9 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="md:hidden bg-forest-deep/95 border-t border-cream/10 overflow-y-auto max-h-[calc(100dvh-4rem)] backdrop-blur-lg"
+              className="md:hidden bg-forest-deep/98 border-t border-cream/10 overflow-y-auto max-h-[calc(100dvh-4rem)] backdrop-blur-lg"
             >
-              <div className="container-custom py-6 space-y-1">
+              <div className="container-custom py-5 space-y-1">
                 {navLinks.map((link) => {
                   const isActive = link.href === activeHref
                   return (
@@ -182,6 +184,7 @@ export default function Navbar() {
                 <div className="pt-4">
                   <CtaButton
                     href="/contact/"
+                    className="w-full"
                     onClick={() => setIsMobileMenuOpen(false)}
                     eventName="cta_click"
                     eventParams={{ location: 'navbar_mobile', label: 'Book a Consultation' }}
@@ -194,6 +197,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </nav>
-    </motion.header>
+    </header>
   )
 }

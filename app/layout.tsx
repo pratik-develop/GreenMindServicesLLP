@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Jost } from 'next/font/google'
+import { Cormorant_Garamond, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import LenisProvider from '@/components/LenisProvider'
 import Navbar from '@/components/Navbar'
@@ -10,31 +10,35 @@ import RouteChangeTracker from '@/components/RouteChangeTracker'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import SkipLink from '@/components/SkipLink'
-import MobileCtaBar from '@/components/MobileCtaBar'
-import WhatsAppButton from '@/components/WhatsAppButton'
-import ScrollToTop from '@/components/ScrollToTop'
+import FloatingDock from '@/components/FloatingDock'
 import ThemeProvider from '@/components/ThemeProvider'
-import ThemeToggle from '@/components/ThemeToggle'
 import { SITE_INFO, SITE_URL } from '@/lib/site'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   variable: '--font-cormorant',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
 })
 
-const jost = Jost({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-jost',
+  variable: '--font-jakarta',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+  weight: ['400', '500', '600'],
 })
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F3EC' },
-    { media: '(prefers-color-scheme: dark)', color: '#152E1C' },
+    { media: '(prefers-color-scheme: light)', color: '#F7F5F0' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1610' },
   ],
   colorScheme: 'light dark',
 }
@@ -124,7 +128,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${cormorant.variable} ${jost.variable}`}>
+      <body className={`${cormorant.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}>
         <ThemeProvider>
           <SkipLink />
           <GoogleAnalytics />
@@ -133,14 +137,11 @@ export default function RootLayout({
           </Suspense>
           <LenisProvider />
           <Navbar />
-          <main id="main-content" tabIndex={-1} className="min-h-screen scroll-mt-16 md:scroll-mt-20 focus:outline-none">
+          <main id="main-content" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
             {children}
           </main>
           <Footer />
-          <MobileCtaBar />
-          <WhatsAppButton />
-          <ScrollToTop />
-          <ThemeToggle />
+          <FloatingDock />
           <SpeedInsights />
           <Analytics />
         </ThemeProvider>

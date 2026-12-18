@@ -7,13 +7,15 @@ import { blogArticles } from '@/lib/data/blog'
 import { buildPageMetadata } from '@/lib/seo'
 import { CLIENT_TESTIMONIALS, COMPANY_STATS, SITE_INFO, SITE_URL } from '@/lib/site'
 import CtaButton from '@/components/CtaButton'
+import RegulatorySnapshot from '@/components/RegulatorySnapshot'
+import ObligationFinder from '@/components/ObligationFinder'
 import TestimonialsCarousel from '@/components/TestimonialsCarousel'
 import FaqAccordion from '@/components/FaqAccordion'
 import BlogCard from '@/components/BlogCard'
-import ServiceCard from '@/components/ServiceCard'
 import StatsGrid from '@/components/StatsGrid'
 import ComplianceQuiz from '@/components/ComplianceQuiz'
 import PageCta from '@/components/PageCta'
+import { ArrowRight, MapPin } from 'lucide-react'
 
 export const metadata = buildPageMetadata({
   title: 'GreenMind Services LLP — Environmental & Compliance Consultants, Guwahati',
@@ -22,6 +24,33 @@ export const metadata = buildPageMetadata({
   path: '/',
   absoluteTitle: true,
 })
+
+const leadership = [
+  {
+    initials: 'MK',
+    name: 'Mantu Kumar Choudhury',
+    role: 'Co-Founder · Former Scientist F, CPCB',
+    credential: 'BE (Civil) · Central Pollution Control Board',
+    summary:
+      "Brings national-level regulatory insight from retiring as Scientist F at India's apex pollution control body.",
+  },
+  {
+    initials: 'MD',
+    name: 'Mridul Dev Adhikary',
+    role: 'Co-Founder · Former Senior Environmental Scientist, APCB',
+    credential: 'MSc Ecology & Environment · Assam PCB',
+    summary:
+      'Decades of hands-on consenting, enforcement, and ecological management experience across Assam and the Northeast.',
+  },
+  {
+    initials: 'PD',
+    name: 'Pralay Das',
+    role: 'Principal Consultant · Former Executive Environmental Scientist, APCB',
+    credential: 'MSc Ecology & Environment · Assam PCB',
+    summary:
+      'Specialises in environmental assessment, laboratory monitoring frameworks, and institutional compliance audits.',
+  },
+]
 
 export default function Home() {
   const latestPosts = blogArticles.slice(0, 2)
@@ -91,388 +120,326 @@ export default function Home() {
       number: '01',
       title: 'Discovery',
       detail:
-        'We learn your business, project scope, regulatory obligations, and timeline in a focused initial consultation.',
-      icon: (
-        <svg className="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      ),
+        'We map your operations, schedule applicability, statutory obligations, and target timelines in a focused scoping call.',
     },
     {
       number: '02',
-      title: 'Assessment',
+      title: 'Field Assessment',
       detail:
-        'Our consultants conduct field surveys, data analysis, and regulatory review to build a complete picture.',
-      icon: (
-        <svg className="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      ),
+        'Our scientists and NABL lab partners conduct primary baseline surveys, sampling, and regulatory gap analysis.',
     },
     {
       number: '03',
-      title: 'Strategy',
+      title: 'Compliance Strategy',
       detail:
-        'We develop your compliance roadmap, ESG framework, or EIA report — tailored to your needs.',
-      icon: (
-        <svg className="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
+        'We prepare clearance-ready EIA/EMP reports, CTO dossiers, or SEBI BRSR disclosure frameworks.',
     },
     {
       number: '04',
-      title: 'Delivery',
+      title: 'Clearance & Retainer',
       detail:
-        'We present audit-ready documentation and stay alongside you through submissions, approvals, and implementation.',
-      icon: (
-        <svg className="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-    },
-  ]
-
-  const benefits = [
-    {
-      title: 'Experienced Environmental Professionals',
-      desc: 'Led by former Director & senior scientists from the Central Pollution Control Board (CPCB) and Assam Pollution Control Board — regulatory insight and scientific credibility that few consultancies can match.',
-    },
-    {
-      title: 'Practical and Compliant Solutions',
-      desc: 'We solve mission-critical environmental compliance challenges — real clearances, real consents, real results. Actionable strategies that work for your business, not just on paper.',
-    },
-    {
-      title: 'Industry-Focused Consultancy Approach',
-      desc: 'A diversified service model serving manufacturing, infrastructure, healthcare, educational institutions, government bodies, agriculture, and MSMEs across the region.',
-    },
-    {
-      title: 'Timely Project Execution',
-      desc: 'Compliance planning integrated early into your project workflow — reducing regulatory delays, protecting timelines, and keeping your operations on schedule.',
-    },
-    {
-      title: 'Commitment to Sustainability and Ethics',
-      desc: 'We are building category leadership in Assam and Northeast India — a region where quality environmental advisory has historically been limited and demand is growing rapidly.',
+        'We stand beside you through EAC/SEAC presentations, PCB inspections, and ongoing annual returns.',
     },
   ]
 
   return (
     <>
       <div className="relative z-[1]">
-        {/* ── Hero — full-bleed forest image with layered gradients ──────── */}
-        <section className="relative min-h-[90vh] md:min-h-screen flex items-center overflow-hidden">
-          <div aria-hidden="true" className="absolute inset-0 -z-10">
-            <Image
-              src="https://images.pexels.com/photos/31573719/pexels-photo-31573719.jpeg?auto=compress&cs=tinysrgb&w=1920"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center dark:brightness-75"
-            />
-          </div>
+        {/* ── Asymmetric Split Hero ───────────────────────────────────── */}
+        <section className="relative overflow-hidden bg-arch-grid pt-24 md:pt-28 pb-8 md:pb-12 border-b border-card-border">
+          {/* Subtle topographic contour SVG backdrop */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-0 w-[680px] h-[680px] text-secondary/10 dark:text-secondary/15"
+            viewBox="0 0 600 600"
+            fill="none"
+          >
+            <circle cx="340" cy="260" r="90" stroke="currentColor" strokeWidth="1" />
+            <circle cx="340" cy="260" r="145" stroke="currentColor" strokeWidth="1" strokeDasharray="6 6" />
+            <circle cx="340" cy="260" r="205" stroke="currentColor" strokeWidth="1" />
+            <circle cx="340" cy="260" r="270" stroke="currentColor" strokeWidth="1" strokeDasharray="4 8" />
+          </svg>
 
-          <div className="absolute top-0 left-0 right-0 h-48 bg-gradient-to-b from-forest-deep/80 to-transparent dark:from-forest-deep/95" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/45 via-forest-deep/20 to-forest-deep/10 dark:from-forest-deep/75 dark:via-forest-deep/50 dark:to-forest-deep/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/50 via-forest-deep/15 to-forest-deep/5 dark:from-forest-deep/70 dark:via-forest-deep/20 dark:to-forest-deep/15" />
+          <div className="container-custom relative z-10 py-8 md:py-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left — positioning */}
+              <div className="lg:col-span-7">
+                <SectionReveal>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 text-secondary font-mono text-[11px] font-semibold uppercase tracking-wider mb-6">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Guwahati, Assam · Serving Northeast &amp; Pan-India</span>
+                  </div>
 
-          <div className="container-custom w-full relative z-10 pt-24 pb-36 md:pt-28 md:pb-32">
-            <div className="max-w-2xl">
-              <SectionReveal>
-                <p className="inline-flex items-center gap-2 label-section text-gold-light mb-5 md:mb-6">
-                  <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  Guwahati, Assam · Northeast India
-                </p>
-                <div className="bg-gradient-to-br from-forest-deep/70 to-forest-deep/40 dark:from-forest-deep/80 dark:to-forest-deep/55 backdrop-blur-md border border-cream/15 rounded-2xl p-6 md:p-8 lg:p-10 shadow-2xl shadow-forest-deep/40">
-                  <h1 className="heading-display text-cream text-shadow-hero mb-5 md:mb-6">
-                    Expert Solutions for Environmental Excellence
+                  <h1 className="heading-display text-primary mb-6">
+                    Regulatory Clarity.{' '}
+                    <span className="text-secondary italic font-medium">Audit-Ready</span>{' '}
+                    Environmental Excellence.
                   </h1>
-                  <p className="text-base md:text-lg xl:text-xl text-cream/90 text-shadow-soft mb-8 md:mb-10 max-w-xl leading-relaxed">
-                    We combine deep domain expertise, technical advisory, and compliance support to help industries, infrastructure projects, institutions, and government bodies navigate complex environmental frameworks — with confidence.
+
+                  <p className="text-base md:text-lg text-primary/75 max-w-2xl leading-relaxed mb-8">
+                    Led by retired CPCB and State PCB scientists, GreenMind Services LLP guides industries, healthcare facilities, infrastructure developers, and listed companies through EIA clearances, pollution consents, NABL monitoring, and SEBI BRSR reporting.
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+
+                  <div className="flex flex-col sm:flex-row gap-3.5 mb-10">
                     <CtaButton
                       href="/contact/"
+                      size="md"
                       eventName="cta_click"
                       eventParams={{ location: 'homepage_hero', label: 'Book a Consultation' }}
                     >
-                      Book a Consultation
+                      Book a Free Consultation
                     </CtaButton>
                     <TrackedLink
-                      href="#services"
+                      href="#compliance-check"
                       eventName="cta_click"
-                      eventParams={{ location: 'homepage_hero', label: 'Explore our services' }}
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl border border-cream/45 text-cream font-body font-semibold text-sm bg-forest-deep/30 hover:bg-forest-deep/55 transition-colors"
+                      eventParams={{ location: 'homepage_hero', label: '60s Compliance Check' }}
+                      className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-xl border border-card-border bg-page-elevated text-primary font-body font-semibold text-sm hover:border-secondary hover:text-secondary transition-colors"
                     >
-                      Explore our services
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
+                      60-Second Compliance Check
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </TrackedLink>
                   </div>
-                </div>
-              </SectionReveal>
+
+                  {/* Quick proof metrics inline */}
+                  <div className="grid grid-cols-3 gap-4 max-w-lg pt-6 border-t border-card-border">
+                    <div>
+                      <p className="font-mono font-semibold text-xl md:text-2xl text-primary">35+ yrs</p>
+                      <p className="text-xs text-primary/65">Combined Regulatory Exp.</p>
+                    </div>
+                    <div>
+                      <p className="font-mono font-semibold text-xl md:text-2xl text-primary">50+</p>
+                      <p className="text-xs text-primary/65">Organisations Served</p>
+                    </div>
+                    <div>
+                      <p className="font-mono font-semibold text-xl md:text-2xl text-primary">24 hrs</p>
+                      <p className="text-xs text-primary/65">Scoping Response</p>
+                    </div>
+                  </div>
+                </SectionReveal>
+              </div>
+
+              {/* Right — interactive regulatory snapshot */}
+              <div className="lg:col-span-5">
+                <SectionReveal delay={0.1}>
+                  <RegulatorySnapshot />
+                </SectionReveal>
+              </div>
             </div>
           </div>
 
-          {/* Floating credentials bar — full width */}
-          <div className="absolute bottom-0 left-0 right-0 z-20">
-            <SectionReveal delay={0.1}>
-              <div className="bg-page/90 dark:bg-forest-deep/90 backdrop-blur-lg border-t border-card-border shadow-2xl">
-                <div className="container-custom py-3.5 md:py-4">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-2.5 items-center">
-                    {[
-                      { label: 'DPIIT Recognised', sub: 'Startup India' },
-                      { label: 'UDYAM Registered', sub: 'MSME · Govt of India' },
-                      { label: 'ISO Certified', sub: '9001 · 14001 · 29990' },
-                      { label: 'MoEF&CC Compliant', sub: 'EIA Notification 2006' },
-                      { label: 'NABL Lab Partners', sub: 'Accredited Analysis' },
-                      { label: 'NGT Qualified', sub: 'Tribunal-Ready Reports' },
-                    ].map((badge) => (
-                      <div key={badge.label} className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-secondary/15 border border-secondary/25 flex items-center justify-center flex-shrink-0">
-                          <svg className="w-3 h-3 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                          </svg>
-                        </span>
-                        <div className="min-w-0">
-                          <p className="font-body font-semibold text-xs text-primary truncate">{badge.label}</p>
-                          <p className="text-primary/65 text-[10px] truncate">{badge.sub}</p>
-                        </div>
-                      </div>
-                    ))}
+          {/* Accreditation strip */}
+          <div className="container-custom relative z-10 pt-6">
+            <div className="rounded-2xl bg-card/85 border border-card-border px-5 py-4 backdrop-blur-md">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-3 items-center">
+                {[
+                  { label: 'DPIIT Recognised', sub: 'Cert. DIPP243892' },
+                  { label: 'UDYAM Registered', sub: 'MSME · Govt of India' },
+                  { label: 'ISO Certified', sub: '9001 · 14001 · 29990' },
+                  { label: 'SEIAA Empanelled', sub: 'Govt. of Meghalaya' },
+                  { label: 'NABET MoU', sub: 'QCI Accredited Partner' },
+                  { label: 'NABL Lab MoU', sub: 'Ref. TC-17284' },
+                ].map((badge) => (
+                  <div key={badge.label} className="flex items-center gap-2.5">
+                    <span className="w-6 h-6 rounded-full bg-secondary/12 border border-secondary/25 flex items-center justify-center shrink-0">
+                      <svg className="w-3 h-3 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-body font-semibold text-xs text-primary truncate">{badge.label}</p>
+                      <p className="font-mono text-[10px] text-primary/60 truncate">{badge.sub}</p>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-            </SectionReveal>
+            </div>
           </div>
         </section>
 
         <div className="section-stack">
-          {/* ── Services ─────────────────────────────────────────────── */}
+          {/* ── Bento Services + Obligation Matcher ───────────────────── */}
           <section className="section-padding" id="services">
             <div className="container-custom">
               <SectionReveal>
-                <div className="mb-6 md:mb-8">
-                  <p className="label-section mb-4">Services</p>
-                  <h2 className="heading-section text-primary mb-4">What we do</h2>
-                  <p className="text-primary/70 max-w-2xl leading-relaxed">
-                    Four integrated service areas covering every environmental need — from regulatory clearances and pollution control to monitoring, training, and ESG consultancy.
-                  </p>
+                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+                  <div>
+                    <p className="label-section mb-3">Advisory Pillars</p>
+                    <h2 className="heading-section text-primary">
+                      End-to-end environmental &amp; ESG execution
+                    </h2>
+                  </div>
+                  <Link
+                    href="/services/"
+                    className="inline-flex items-center gap-1.5 text-sm font-body font-semibold text-secondary hover:text-primary transition-colors shrink-0"
+                  >
+                    Compare regulatory coverage
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
                 </div>
               </SectionReveal>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4 xl:gap-6">
-                {services.map((service, index) => (
-                  <SectionReveal key={service.slug} delay={Math.min(index * 0.06, 0.18)}>
-                    <TrackedLink
-                      href={`/services/${service.slug}/`}
-                      className="group block h-full"
-                      eventName="service_card_click"
-                      eventParams={{ slug: service.slug, title: service.title, location: 'homepage' }}
-                    >
-                      <ServiceCard
-                        title={service.title}
-                        description={service.description}
-                        icon={service.icon}
-                        image={service.image}
-                      />
-                    </TrackedLink>
-                  </SectionReveal>
-                ))}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {services.map((service, index) => {
+                  const Icon = service.icon
+                  return (
+                    <SectionReveal key={service.slug} delay={Math.min(index * 0.05, 0.15)}>
+                      <TrackedLink
+                        href={`/services/${service.slug}/`}
+                        eventName="service_card_click"
+                        eventParams={{ slug: service.slug, title: service.title, location: 'homepage' }}
+                        className="group card-base card-hover overflow-hidden flex flex-col h-full"
+                      >
+                        <div className="relative h-44 overflow-hidden">
+                          <Image
+                            src={service.image}
+                            alt={service.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/35 to-transparent" />
+                          <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                              <span className="w-10 h-10 rounded-xl bg-cream/15 backdrop-blur-md border border-cream/25 flex items-center justify-center text-cream">
+                                <Icon className="w-5 h-5" aria-hidden="true" />
+                              </span>
+                              <span className="font-mono text-xs font-semibold text-gold-light">
+                                {String(index + 1).padStart(2, '0')}
+                              </span>
+                            </div>
+                            <span className="inline-flex items-center gap-1 text-xs font-body font-semibold text-cream/90 group-hover:text-gold-light transition-colors">
+                              Details
+                              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="p-6 md:p-7 flex flex-col flex-1">
+                          <h3 className="heading-card text-primary mb-2 group-hover:text-secondary transition-colors">
+                            {service.title}
+                          </h3>
+                          <p className="text-primary/70 text-sm leading-relaxed mb-5">
+                            {service.description}
+                          </p>
+                          <div className="mt-auto pt-4 border-t border-card-border flex flex-wrap gap-2">
+                            {service.bullets.slice(0, 3).map((b) => (
+                              <span
+                                key={b}
+                                className="px-2.5 py-1 rounded-lg bg-primary/[0.04] border border-card-border text-[11px] font-body text-primary/75"
+                              >
+                                {b}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </TrackedLink>
+                    </SectionReveal>
+                  )
+                })}
               </div>
+
+              <ObligationFinder />
             </div>
           </section>
 
-          {/* ── About strip ──────────────────────────────────────────── */}
+          {/* ── Leadership Pedigree ("Led by Former Regulators") ──────── */}
           <section className="section-padding border-t border-card-border">
             <div className="container-custom">
               <SectionReveal>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                  <div>
-                    <p className="label-section mb-4">About</p>
-                    <h2 className="heading-section text-primary mb-6">
-                      A professional environmental consultancy committed to sustainable development in Northeast India and beyond.
+                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+                  <div className="max-w-2xl">
+                    <p className="label-section mb-3">Regulatory Pedigree</p>
+                    <h2 className="heading-section text-primary mb-3">
+                      Led by former CPCB &amp; Assam PCB scientists
                     </h2>
-                    <p className="text-primary/70 leading-relaxed mb-8">
-                      We partner with industries, institutions, and government bodies to deliver scientific and cost-effective environmental solutions — protecting natural resources for future generations.
+                    <p className="text-primary/70 leading-relaxed">
+                      Our senior leadership brings first-hand regulatory adjudication and technical drafting experience from India&apos;s central and state pollution boards.
                     </p>
-                    <CtaButton
-                      href="/about/"
-                      variant="secondary"
-                      eventName="cta_click"
-                      eventParams={{ location: 'homepage_about', label: 'Learn more about us' }}
-                    >
-                      Learn more about us
-                    </CtaButton>
                   </div>
-                  <div className="hidden md:block relative rounded-2xl overflow-hidden h-56 sm:h-64 md:h-72 bg-primary/5 mt-6 md:mt-0">
-                    <Image
-                      src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=900&q=80"
-                      alt="Misty forest landscape representing environmental conservation"
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                </div>
-              </SectionReveal>
-            </div>
-          </section>
-
-          {/* ── Our Commitment ───────────────────────────────────────── */}
-          <section className="section-padding">
-            <div className="container-custom">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                <SectionReveal>
-                  <p className="label-section mb-4">Our Commitment</p>
-                  <h2 className="heading-section text-primary mb-6">
-                    Environmental responsibility and economic growth — hand in hand
-                  </h2>
-                  <p className="text-primary/70 text-base md:text-lg leading-relaxed">
-                    We work closely with our clients to ensure compliance today while building resilience for tomorrow — protecting natural resources and business interests at the same time.
-                  </p>
-                </SectionReveal>
-
-                <div className="space-y-5">
-                  {[
-                    {
-                      icon: (
-                        <svg className="w-5 h-5 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                      ),
-                      title: 'Scientifically rigorous',
-                      desc: 'Every recommendation is grounded in field data, regulatory frameworks, and peer-reviewed science.',
-                    },
-                    {
-                      icon: (
-                        <svg className="w-5 h-5 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                      ),
-                      title: 'Client-first always',
-                      desc: 'We act as a trusted partner — integrating into your workflow, not just delivering reports.',
-                    },
-                    {
-                      icon: (
-                        <svg className="w-5 h-5 text-secondary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                      ),
-                      title: 'Long-term stewardship',
-                      desc: 'Compliance today and resilience for tomorrow — preserving natural resources for future generations.',
-                    },
-                  ].map((item, i) => (
-                    <SectionReveal key={item.title} delay={Math.min(i * 0.06, 0.18)}>
-                      <div className="flex items-start gap-4 bg-primary/5 border border-card-border rounded-xl p-5">
-                        <div className="w-10 h-10 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center flex-shrink-0">
-                          {item.icon}
-                        </div>
-                        <div>
-                          <h3 className="font-body font-semibold text-primary text-sm md:text-base mb-1">{item.title}</h3>
-                          <p className="text-primary/70 text-sm leading-relaxed">{item.desc}</p>
-                        </div>
-                      </div>
-                    </SectionReveal>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* ── How We Work ──────────────────────────────────────────── */}
-          <section className="section-padding">
-            <div className="container-custom">
-              <SectionReveal>
-                <div className="mb-6 md:mb-8">
-                  <p className="label-section mb-4">Process</p>
-                  <h2 className="heading-section text-primary mb-4">How we work</h2>
-                  <p className="text-primary/70 max-w-2xl leading-relaxed">
-                    A clear, structured engagement — from first conversation to final deliverable.
-                  </p>
-                </div>
-              </SectionReveal>
-              <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div aria-hidden="true" className="hidden lg:block absolute top-9 left-[12%] right-[12%] h-px bg-primary/15" />
-                {process.map((step, index) => (
-                  <SectionReveal key={step.number} delay={Math.min(index * 0.06, 0.18)}>
-                    <div className="relative card-base card-hover p-6 md:p-8 h-full flex flex-col">
-                      <div className="flex items-center gap-3 mb-5">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/20 to-gold/5 border border-gold/25 flex items-center justify-center flex-shrink-0">
-                          {step.icon}
-                        </div>
-                        <span className="font-display font-bold text-2xl text-gold/60 leading-none select-none">
-                          {step.number}
-                        </span>
-                      </div>
-                      <h3 className="heading-card text-primary mb-3">{step.title}</h3>
-                      <p className="text-primary/70 text-sm md:text-base leading-relaxed flex-1">
-                        {step.detail}
-                      </p>
-                      {index < process.length - 1 && (
-                        <div aria-hidden="true" className="hidden lg:flex absolute top-[3.25rem] -right-3.5 z-10 items-center justify-center w-7 h-7 rounded-full bg-page border border-card-border">
-                          <svg className="w-3 h-3 text-primary/45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
-                      )}
-                    </div>
-                  </SectionReveal>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ── Why Choose Us ────────────────────────────────────────── */}
-          <section className="section-padding">
-            <div className="container-custom">
-              <SectionReveal>
-                <div className="mb-6 md:mb-8">
-                  <p className="label-section mb-4">Benefits</p>
-                  <h2 className="heading-section text-primary mb-4">Why choose us?</h2>
-                  <p className="text-primary/70 max-w-2xl leading-relaxed">
-                    Environmental compliance can be a confusing space. We help you cut through the noise and focus on your business.
-                  </p>
-                </div>
-              </SectionReveal>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 gap-4 lg:gap-5 mb-12">
-                {benefits.map((item, index) => (
-                  <SectionReveal
-                    key={item.title}
-                    delay={Math.min(index * 0.05, 0.2)}
-                    className={
-                      index < 3
-                        ? 'lg:col-span-2 xl:col-span-1'
-                        : 'lg:col-span-3 xl:col-span-1'
-                    }
+                  <Link
+                    href="/about/"
+                    className="inline-flex items-center gap-1.5 text-sm font-body font-semibold text-secondary hover:text-primary transition-colors shrink-0"
                   >
-                    <div className="card-base card-hover h-full p-5 md:p-6 xl:p-5 bg-page/80">
-                      <h3 className="heading-card text-primary text-lg sm:text-xl mb-2 md:mb-3">
-                        {item.title}
-                      </h3>
-                      <p className="text-primary/70 text-sm leading-relaxed">{item.desc}</p>
+                    View credentials &amp; clients
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </SectionReveal>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {leadership.map((leader, idx) => (
+                  <SectionReveal key={leader.name} delay={idx * 0.06}>
+                    <div className="card-base card-hover p-6 md:p-7 h-full flex flex-col">
+                      <div className="flex items-center gap-4 mb-5">
+                        <div className="w-14 h-14 rounded-2xl bg-forest-deep text-cream dark:bg-secondary/20 dark:text-secondary border border-secondary/25 flex items-center justify-center font-display font-bold text-xl shrink-0">
+                          {leader.initials}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-display font-semibold text-xl text-primary leading-tight">
+                            {leader.name}
+                          </h3>
+                          <p className="font-mono text-[11px] text-secondary font-medium mt-1">
+                            {leader.credential}
+                          </p>
+                        </div>
+                      </div>
+                      <p className="text-xs font-body font-semibold text-primary/80 mb-2">
+                        {leader.role}
+                      </p>
+                      <p className="text-sm text-primary/70 leading-relaxed flex-1">
+                        {leader.summary}
+                      </p>
                     </div>
                   </SectionReveal>
                 ))}
               </div>
-
-              <StatsGrid stats={COMPANY_STATS} />
             </div>
           </section>
 
-          {/* ── Compliance Quiz ── */}
+          {/* ── Process + Commitment + Stats ──────────────────────────── */}
           <section className="section-padding">
+            <div className="container-custom">
+              <SectionReveal>
+                <div className="max-w-2xl mb-10">
+                  <p className="label-section mb-3">Engagement Model</p>
+                  <h2 className="heading-section text-primary mb-3">
+                    From scoping to clearance — without regulatory guesswork
+                  </h2>
+                  <p className="text-primary/70 leading-relaxed">
+                    Every deliverable is built to withstand EAC/SEAC scrutiny, PCB inspections, and institutional investor assurance.
+                  </p>
+                </div>
+              </SectionReveal>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+                {process.map((step) => (
+                  <div key={step.number} className="card-base p-6 flex flex-col">
+                    <span className="font-mono text-xs font-semibold text-gold mb-3">
+                      STEP {step.number}
+                    </span>
+                    <h3 className="heading-card text-primary mb-2">{step.title}</h3>
+                    <p className="text-sm text-primary/70 leading-relaxed">{step.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-3xl border border-card-border bg-card/85 p-8 md:p-10">
+                <StatsGrid stats={COMPANY_STATS} />
+              </div>
+            </div>
+          </section>
+
+          {/* ── Interactive Compliance Diagnostic ────────────────────── */}
+          <section className="section-padding scroll-mt-24" id="compliance-check">
             <div className="container-custom">
               <SectionReveal>
                 <div className="max-w-2xl mb-8">
-                  <p className="label-section mb-3">Quick Assessment</p>
-                  <h2 className="heading-section text-primary mb-3">Is your business fully compliant?</h2>
+                  <p className="label-section mb-3">Quick Diagnostic</p>
+                  <h2 className="heading-section text-primary mb-3">
+                    Is your business fully compliant?
+                  </h2>
                   <p className="text-primary/70 text-base leading-relaxed">
-                    Answer 5 quick questions to get a personalised compliance risk summary and a list of recommended services.
+                    Answer 5 quick questions for an immediate risk summary and recommended advisory pathway — with one-click handoff to our team.
                   </p>
                 </div>
               </SectionReveal>
@@ -484,31 +451,43 @@ export default function Home() {
           <section className="section-padding">
             <div className="container-custom">
               <SectionReveal>
-                <div className="mb-6 md:mb-8">
-                  <p className="label-section mb-4">Testimonials</p>
-                  <h2 className="heading-section text-primary mb-4">What our clients say</h2>
-                  <p className="text-primary/70 max-w-2xl leading-relaxed">
-                    Environmental compliance is a long-term commitment — so we build lasting relationships to match.
-                  </p>
+                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+                  <div>
+                    <p className="label-section mb-3">Client Outcomes</p>
+                    <h2 className="heading-section text-primary">What our clients say</h2>
+                  </div>
+                  <Link
+                    href="/clients/"
+                    className="inline-flex items-center gap-1.5 text-sm font-body font-semibold text-secondary hover:text-primary transition-colors shrink-0"
+                  >
+                    Explore client segments
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
                 </div>
               </SectionReveal>
               <TestimonialsCarousel testimonials={CLIENT_TESTIMONIALS} />
             </div>
           </section>
 
-          {/* ── Blog Preview ─────────────────────────────────────────── */}
+          {/* ── Latest Insights ──────────────────────────────────────── */}
           <section className="section-padding">
             <div className="container-custom">
               <SectionReveal>
-                <div className="mb-6 md:mb-8">
-                  <p className="label-section mb-4">Resources</p>
-                  <h2 className="heading-section text-primary mb-4">Latest insights</h2>
-                  <p className="text-primary/70 max-w-2xl leading-relaxed">
-                    Research and insights for forward-thinking businesses.
-                  </p>
+                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+                  <div>
+                    <p className="label-section mb-3">Knowledge Base</p>
+                    <h2 className="heading-section text-primary">Latest regulatory insights</h2>
+                  </div>
+                  <Link
+                    href="/resources/"
+                    className="inline-flex items-center gap-1.5 text-sm font-body font-semibold text-secondary hover:text-primary transition-colors shrink-0"
+                  >
+                    Browse all 12 guides
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
                 </div>
               </SectionReveal>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 {latestPosts.map((post, index) => (
                   <BlogCard
                     key={post.slug}
@@ -518,46 +497,42 @@ export default function Home() {
                     date={post.date}
                     slug={post.slug}
                     image={post.image}
-                    delay={index * 0.08}
+                    delay={index * 0.06}
                   />
                 ))}
               </div>
-              <SectionReveal>
-                <Link
-                  href="/resources/"
-                  className="inline-flex items-center min-h-[44px] text-primary hover:text-secondary font-body font-medium transition-colors"
-                >
-                  View all articles
-                  <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-              </SectionReveal>
             </div>
           </section>
         </div>
 
         {/* ── FAQ ──────────────────────────────────────────────────── */}
-        <section className="section-padding bg-page/55 backdrop-blur-sm">
+        <section className="section-padding bg-page/60 border-t border-card-border">
           <div className="container-custom">
-            <SectionReveal>
-              <div className="mb-6 md:mb-8">
-                <p className="label-section mb-4">FAQ</p>
-                <h2 className="heading-section text-primary mb-4">Frequently asked questions</h2>
-                <p className="text-primary/70 max-w-2xl leading-relaxed">
-                  Here are the questions our clients ask most before getting started.
-                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-4">
+                <SectionReveal>
+                  <p className="label-section mb-3">FAQ</p>
+                  <h2 className="heading-section text-primary mb-4">
+                    Frequently asked questions
+                  </h2>
+                  <p className="text-primary/70 leading-relaxed mb-6">
+                    Key questions organisations ask before initiating an EIA, CTO application, or BRSR engagement.
+                  </p>
+                  <CtaButton href="/contact/" variant="secondary" size="sm">
+                    Ask a specific question
+                  </CtaButton>
+                </SectionReveal>
               </div>
-            </SectionReveal>
-            <div className="max-w-3xl">
-              <FaqAccordion faqs={faqs} />
+              <div className="lg:col-span-8">
+                <FaqAccordion faqs={faqs} />
+              </div>
             </div>
           </div>
         </section>
 
         <PageCta
           title={`Ready to ${SITE_INFO.tagline}?`}
-          description="Book a free consultation to speak with an environmental expert and discuss your goals. We'll outline a clear next step within 24 hours."
+          description="Book a free 30-minute consultation with our former CPCB and Assam PCB scientists. We'll outline a clear compliance pathway within 24 hours."
           buttonText="Book a Consultation"
         />
 
