@@ -11,24 +11,30 @@ interface LogoProps {
   className?: string
 }
 
+// ─── Colour tokens ────────────────────────────────────────────────────────────
 const theme = {
   dark: {
-    tag: "#5A8F73",
+    text: "#152E1C",  // forest-deep
+    sub:  "#B8872A",  // gold
+    tag:  "#5A8F73",  // sage
   },
   light: {
-    tag: "#A5D4BB",
+    text: "#F7F3EC",  // cream
+    sub:  "#D4A84D",  // light gold
+    tag:  "#A5D4BB",  // light sage
   },
 }
 
-// Intrinsic optimised PNG dimensions
+// Intrinsic PNG dimensions (used for Next/Image aspect ratio)
 const INTRINSIC = {
-  emblem:   { w: 360, h: 352 }, // logo-sm.png / logo-sm-light.png
-  wordmark: { w: 640, h: 158 }, // logo-txt.png / logo-txt-light.png
-  large:    { w: 640, h: 389 }, // logo-lg.png / logo-lg-light.png
+  emblem:   { w: 2544, h: 2488 }, // logo-sm.png
+  wordmark: { w: 2630, h: 649 },  // logo-txt.png
+  large:    { w: 2630, h: 1600 }, // logo-lg.png
 }
 
-const emblemSize = { sm: 36, md: 44, lg: 56, xl: 72 }
-const lockupEmblemSize = { sm: 34, md: 40, lg: 50, xl: 64 }
+// ─── Display sizes ─────────────────────────────────────────────────────────────
+const emblemSize = { sm: 36, md: 44, lg: 56, xl: 72 }        // icon-only / loader
+const lockupEmblemSize = { sm: 34, md: 40, lg: 50, xl: 64 }  // emblem next to wordmark
 const wordmarkHeight = { sm: 28, md: 34, lg: 42, xl: 54 }
 const largeHeight = { sm: 56, md: 72, lg: 96, xl: 128 }
 
@@ -36,25 +42,22 @@ function sizeKey(size: NonNullable<LogoProps["size"]>): "sm" | "md" | "lg" | "xl
   return typeof size === "number" ? "md" : size
 }
 
+// ─── Emblem — small logo PNG ───────────────────────────────────────────────────
 function Emblem({
   size,
-  color = "dark",
   animate: anim,
 }: {
   size: number
-  color?: "dark" | "light"
   animate?: boolean
 }) {
-  const src = color === "light" ? "/logo-sm-light.png" : "/logo-sm.png"
   const img = (
     <Image
-      src={src}
+      src="/logo-sm.png"
       alt="GreenMind emblem"
-      width={size}
-      height={Math.round((size * INTRINSIC.emblem.h) / INTRINSIC.emblem.w)}
+      width={INTRINSIC.emblem.w}
+      height={INTRINSIC.emblem.h}
       priority
-      className="object-contain shrink-0"
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, objectFit: "contain" }}
     />
   )
 
@@ -72,53 +75,46 @@ function Emblem({
   )
 }
 
+// ─── Wordmark — logo text PNG ──────────────────────────────────────────────────
 function Wordmark({
   size,
-  color = "dark",
 }: {
   size: "sm" | "md" | "lg" | "xl"
-  color?: "dark" | "light"
 }) {
   const h = wordmarkHeight[size]
-  const w = Math.round((h * INTRINSIC.wordmark.w) / INTRINSIC.wordmark.h)
-  const src = color === "light" ? "/logo-txt-light.png" : "/logo-txt.png"
 
   return (
     <Image
-      src={src}
+      src="/logo-txt.png"
       alt="GreenMind Services LLP"
-      width={w}
-      height={h}
-      priority
-      style={{ height: h, width: w }}
-      className="shrink-0 self-center object-contain"
+      width={INTRINSIC.wordmark.w}
+      height={INTRINSIC.wordmark.h}
+      style={{ height: h, width: "auto", maxWidth: "100%" }}
+      className="shrink-0 self-center"
     />
   )
 }
 
+// ─── Large lockup — full logo PNG ──────────────────────────────────────────────
 function LargeLockup({
   size,
-  color = "dark",
 }: {
   size: "sm" | "md" | "lg" | "xl"
-  color?: "dark" | "light"
 }) {
   const h = largeHeight[size]
-  const w = Math.round((h * INTRINSIC.large.w) / INTRINSIC.large.h)
-  const src = color === "light" ? "/logo-lg-light.png" : "/logo-lg.png"
 
   return (
     <Image
-      src={src}
+      src="/logo-lg.png"
       alt="GreenMind Services LLP"
-      width={w}
-      height={h}
-      style={{ height: h, width: w }}
-      className="object-contain"
+      width={INTRINSIC.large.w}
+      height={INTRINSIC.large.h}
+      style={{ height: h, width: "auto", maxWidth: "100%" }}
     />
   )
 }
 
+// ─── Main Logo Component ──────────────────────────────────────────────────────
 export default function Logo({
   variant   = "full",
   color     = "dark",
@@ -130,6 +126,7 @@ export default function Logo({
   const eSize = typeof size === "number" ? size : emblemSize[key]
   const lockupEmblem = typeof size === "number" ? size : lockupEmblemSize[key]
 
+  // Gap between emblem and wordmark (px), scales with size
   const gap = {
     sm: 6,
     md: 8,
@@ -137,42 +134,53 @@ export default function Logo({
     xl: 12,
   }[key]
 
+  // ── Icon only ──────────────────────────────────────────────────────────────
   if (variant === "icon") {
     return (
       <span className={`inline-block ${className}`} aria-label="GreenMind">
-        <Emblem size={eSize} color={color} animate={animate} />
+        <Emblem size={eSize} animate={animate} />
       </span>
     )
   }
 
+  // ── Wordmark only ─────────────────────────────────────────────────────────
   if (variant === "wordmark") {
     return (
-      <span className={`inline-block ${className}`} aria-label="GreenMind Services LLP">
-        <Wordmark size={key} color={color} />
+      <span
+        className={`inline-block ${className}`}
+        aria-label="GreenMind Services LLP"
+      >
+        <Wordmark size={key} />
       </span>
     )
   }
 
+  // ── Large lockup (single PNG) ───────────────────────────────────────────────
   if (variant === "large") {
     return (
-      <span className={`inline-block ${className}`} aria-label="GreenMind Services LLP">
-        <LargeLockup size={key} color={color} />
+      <span
+        className={`inline-block ${className}`}
+        aria-label="GreenMind Services LLP"
+      >
+        <LargeLockup size={key} />
       </span>
     )
   }
 
+  // ── Full logo (emblem + wordmark) ──────────────────────────────────────────
   return (
     <span
       className={`inline-flex items-center ${className}`}
       style={{ gap }}
       aria-label="GreenMind Services LLP"
     >
-      <Emblem size={lockupEmblem} color={color} animate={animate} />
-      <Wordmark size={key} color={color} />
+      <Emblem size={lockupEmblem} animate={animate} />
+      <Wordmark size={key} />
     </span>
   )
 }
 
+// ─── Animated logo for loading states ────────────────────────────────────────
 export function LogoLoader({
   size = 80,
   color = "dark",
@@ -185,7 +193,7 @@ export function LogoLoader({
   const t = theme[color]
   return (
     <div className={`inline-flex flex-col items-center gap-3 ${className}`}>
-      <Emblem size={size} color={color} animate />
+      <Emblem size={size} animate />
       <motion.p
         className="text-xs font-body uppercase tracking-widest"
         style={{ color: t.tag }}
@@ -199,10 +207,10 @@ export function LogoLoader({
   )
 }
 
+// ─── Background watermark ─────────────────────────────────────────────────────
 export function LogoWatermark({
   opacity   = 0.06,
   size      = 400,
-  color     = "dark",
   className = "",
 }: {
   opacity?: number
@@ -210,7 +218,6 @@ export function LogoWatermark({
   color?: "dark" | "light"
   className?: string
 }) {
-  const src = color === "light" ? "/logo-sm-light.png" : "/logo-sm.png"
   return (
     <div
       className={`absolute pointer-events-none select-none ${className}`}
@@ -218,7 +225,7 @@ export function LogoWatermark({
       aria-hidden="true"
     >
       <Image
-        src={src}
+        src="/logo.png"
         alt=""
         width={size}
         height={size}
